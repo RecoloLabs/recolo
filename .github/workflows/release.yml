@@ -1,7 +1,7 @@
 name: Release
 
 # Runs after the private pipeline publishes a release here. Verifies the assets
-# the installers depend on, then refreshes the feed. See docs/releasing.md.
+# the installers depend on, then refreshes the feed.
 on:
   release:
     types: [published]

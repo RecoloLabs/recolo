@@ -135,7 +135,7 @@ The CLI registers the machine it runs on and reports each execution (command pat
 
 ## Releases
 
-Releases are tagged `vX.Y.Z` and carry platform archives plus `checksums.txt`. A merge to the internal source repo's `main` builds and publishes them here; only artifacts and this repository's content are public. Every release is checked against the asset contract the installers rely on before its feed entry lands. See [docs/releasing.md](./docs/releasing.md).
+Releases are tagged `vX.Y.Z` and carry platform archives plus `checksums.txt`. See [the releases page](https://github.com/recolohq/recolo/releases).
 
 ## License
 
