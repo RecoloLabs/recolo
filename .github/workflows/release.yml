@@ -1,19 +1,15 @@
 name: Release
 
-# Creates the public release record. The private pipeline builds the binaries
-# and uploads the assets; see docs/releasing.md.
+# Runs after the private pipeline publishes a release here. Verifies the assets
+# the installers depend on, then refreshes the feed. See docs/releasing.md.
 on:
-  repository_dispatch:
-    types: [recolo-release]
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
-      version:
-        description: Version without the leading v (for example 0.1.0)
+      tag:
+        description: Tag to verify and feed (for example v0.1.0)
         required: true
-      draft:
-        description: Create as a draft
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -23,8 +19,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release:
+  verify:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,38 +31,46 @@ jobs:
 
       - name: Resolve version
         id: v
-        env:
-          PAYLOAD_VERSION: ${{ github.event.client_payload.version }}
-          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          version="$PAYLOAD_VERSION"
-          [ -n "$version" ] || version="$INPUT_VERSION"
-          version="${version#v}"
+          version="${TAG#v}"
           if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'; then
-            echo "release: version '$version' is not X.Y.Z" >&2
+            echo "release: tag '$TAG' is not vX.Y.Z" >&2
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Read release notes
-        run: python3 scripts/release.py notes --version "${{ steps.v.outputs.version }}" > /tmp/notes.md
-
-      - name: Create the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.v.outputs.version }}
-          DRAFT: ${{ inputs.draft }}
+      - name: Wait for assets
         run: |
-          tag="v$VERSION"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "release $tag already exists; leaving it alone"
+          for attempt in $(seq 1 20); do
+            if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+              --jq '.assets[].name' | grep -qx checksums.txt; then
+              exit 0
+            fi
+            echo "checksums.txt not published yet (attempt $attempt); waiting"
+            sleep 30
+          done
+          echo "release $TAG never received checksums.txt" >&2
+          exit 1
+
+      - name: Download assets
+        run: |
+          mkdir -p dist
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist --clobber
+
+      - name: Verify the asset contract
+        run: python3 scripts/release.py verify --dir dist
+
+      - name: Refresh the feed
+        run: python3 scripts/release.py feed
+
+      - name: Commit the feed
+        run: |
+          if git diff --quiet -- feed.xml; then
+            echo "feed is current"
             exit 0
           fi
-          args=(--title "Recolo CLI v$VERSION" --notes-file /tmp/notes.md)
-          [ "$DRAFT" = "true" ] && args+=(--draft)
-          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
-            gh release create "$tag" "${args[@]}"
-          else
-            gh release create "$tag" "${args[@]}" --target "$GITHUB_SHA"
-          fi
-          echo "Created $tag. Assets are uploaded by the private build."
+          git config user.name "recolo-release[bot]"
+          git config user.email "release@recolo.sh"
+          git add feed.xml
+          git commit -m "release: feed for v${{ steps.v.outputs.version }}"
+          git push

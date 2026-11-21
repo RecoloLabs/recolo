@@ -6,7 +6,7 @@ Thanks for helping keep Recolo and its users safe.
 
 **Do not open a public issue for a security problem.**
 
-Report privately through GitHub's [private vulnerability reporting](https://github.com/fullhunt/recolo-cli/security/advisories/new). That channel is visible only to the maintainers.
+Report privately through GitHub's [private vulnerability reporting](https://github.com/recolohq/recolo/security/advisories/new). That channel is visible only to the maintainers.
 
 Please include:
 

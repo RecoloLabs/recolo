@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHANGELOG = os.path.join(ROOT, "CHANGELOG.md")
 SITE = "https://recolo.sh"
-REPO = "fullhunt/recolo-cli"
+REPO = "recolohq/recolo"
 
 
 def die(msg: str) -> None:

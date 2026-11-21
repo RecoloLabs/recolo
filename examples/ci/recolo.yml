@@ -18,7 +18,7 @@ jobs:
 
       - name: Install the Recolo CLI
         run: |
-          curl -fsSL https://raw.githubusercontent.com/fullhunt/recolo-cli/main/install.sh | bash
+          curl -fsSL https://raw.githubusercontent.com/recolohq/recolo/main/install.sh | bash
           echo "$RECOLO_INSTALL_DIR" >> "$GITHUB_PATH"
 
       - name: Check access

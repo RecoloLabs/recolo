@@ -1,6 +1,6 @@
 # Recolo CLI
 
-[![release](https://img.shields.io/github/v/release/fullhunt/recolo-cli?style=flat-square)](https://github.com/fullhunt/recolo-cli/releases) [![license](https://img.shields.io/badge/license-proprietary-lightgrey?style=flat-square)](./LICENSE.md) [![platforms](https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-brightgreen?style=flat-square)](#install)
+[![release](https://img.shields.io/github/v/release/recolohq/recolo?style=flat-square)](https://github.com/recolohq/recolo/releases) [![license](https://img.shields.io/badge/license-proprietary-lightgrey?style=flat-square)](./LICENSE.md) [![platforms](https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-brightgreen?style=flat-square)](#install)
 
 `recolo` is the command-line client for [Recolo](https://recolo.sh) — the shared workspace where a team's agents, their memory, knowledge, and captured sessions live.
 
@@ -15,23 +15,23 @@ This repository is the public home of the CLI: installers, release notes, exampl
 **Linux and macOS (recommended):**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/fullhunt/recolo-cli/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/recolohq/recolo/main/install.sh | bash
 ```
 
 Install a specific version, or to a custom directory:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/fullhunt/recolo-cli/main/install.sh | bash -s -- --version 0.1.0
-curl -fsSL https://raw.githubusercontent.com/fullhunt/recolo-cli/main/install.sh | bash -s -- --dir ~/bin
+curl -fsSL https://raw.githubusercontent.com/recolohq/recolo/main/install.sh | bash -s -- --version 0.1.0
+curl -fsSL https://raw.githubusercontent.com/recolohq/recolo/main/install.sh | bash -s -- --dir ~/bin
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
-irm https://raw.githubusercontent.com/fullhunt/recolo-cli/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/recolohq/recolo/main/install.ps1 | iex
 ```
 
-**Manual:** download the archive for your platform from the [latest release](https://github.com/fullhunt/recolo-cli/releases/latest), verify it against `checksums.txt`, and put `recolo` on your `PATH`.
+**Manual:** download the archive for your platform from the [latest release](https://github.com/recolohq/recolo/releases/latest), verify it against `checksums.txt`, and put `recolo` on your `PATH`.
 
 Every archive contains the `recolo` binary, `README.md`, and `LICENSE.md`. Builds are `linux` and `darwin` (amd64, arm64) and `windows` (amd64, arm64); the CLI has no runtime dependencies.
 
@@ -125,7 +125,7 @@ Four destinations (Now, Work, Memory, System), a transcript reader with review a
 
 ## Reporting bugs
 
-File an issue at <https://github.com/fullhunt/recolo-cli/issues>. Include `recolo --version`, your OS and architecture, and the output of `recolo doctor` (it reports scope, endpoints, and capture counters — never a key, prompt, or transcript).
+File an issue at <https://github.com/recolohq/recolo/issues>. Include `recolo --version`, your OS and architecture, and the output of `recolo doctor` (it reports scope, endpoints, and capture counters — never a key, prompt, or transcript).
 
 For security reports, do not open an issue. See [SECURITY.md](./SECURITY.md).
 
@@ -135,7 +135,7 @@ The CLI registers the machine it runs on and reports each execution (command pat
 
 ## Releases
 
-Releases are tagged `vX.Y.Z` and carry platform archives plus `checksums.txt`. Notes come from [CHANGELOG.md](./CHANGELOG.md); the build itself runs on a private pipeline, and only artifacts are published here. See [docs/releasing.md](./docs/releasing.md) for the asset contract the installers rely on.
+Releases are tagged `vX.Y.Z` and carry platform archives plus `checksums.txt`. A merge to the internal source repo's `main` builds and publishes them here; only artifacts and this repository's content are public. Every release is checked against the asset contract the installers rely on before its feed entry lands. See [docs/releasing.md](./docs/releasing.md).
 
 ## License
 

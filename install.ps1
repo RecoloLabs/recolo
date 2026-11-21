@@ -1,6 +1,6 @@
 # Install the Recolo CLI from GitHub releases.
 #
-#   irm https://raw.githubusercontent.com/fullhunt/recolo-cli/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/recolohq/recolo/main/install.ps1 | iex
 #   .\install.ps1 -Version 0.1.0 -Dir C:\tools\recolo
 #
 # Environment: RECOLO_INSTALL_DIR, RECOLO_VERSION, RECOLO_REPO
@@ -9,7 +9,7 @@
 param(
     [string]$Version = $(if ($env:RECOLO_VERSION) { $env:RECOLO_VERSION } else { "latest" }),
     [string]$Dir = $(if ($env:RECOLO_INSTALL_DIR) { $env:RECOLO_INSTALL_DIR } else { "$env:LOCALAPPDATA\Programs\recolo" }),
-    [string]$Repo = $(if ($env:RECOLO_REPO) { $env:RECOLO_REPO } else { "fullhunt/recolo-cli" })
+    [string]$Repo = $(if ($env:RECOLO_REPO) { $env:RECOLO_REPO } else { "recolohq/recolo" })
 )
 
 $ErrorActionPreference = "Stop"

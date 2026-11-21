@@ -1,6 +1,13 @@
 # Releasing
 
-The build runs in the private CLI repository. This repository only holds the public release record, the installers, and the notes.
+Code lives in the private repository `recolohq/recolo-cli-internal`. Pushing to its `main` triggers the build, which publishes here. This repository holds the public face: installers, notes, examples, and the issue tracker.
+
+```
+recolo-cli-internal (main)  ──build──▶  release vX.Y.Z in recolohq/recolo
+                                        ├── recolo_linux_amd64.tar.gz
+                                        ├── ... six archives
+                                        └── checksums.txt
+```
 
 ## Asset contract
 
@@ -16,45 +23,53 @@ The installers and `scripts/release.py verify` depend on these names. They conta
 | `recolo_windows_arm64.zip` | same |
 | `checksums.txt` | `sha256  filename`, one line per asset |
 
-Tags are `vX.Y.Z` and must match a `## X.Y.Z` section in [CHANGELOG.md](../CHANGELOG.md). `scripts/release.py notes --version X.Y.Z` prints that section for the release body.
+Tags are `vX.Y.Z`. Notes come from the internal changelog; the public [CHANGELOG.md](../CHANGELOG.md) must carry the same section, because the feed and the release page both point at it.
 
-## Flow
+## The internal half
 
-1. Work lands on `dev`; the pull request into `main` is the release candidate.
-2. On merge, the private pipeline runs its tests and builds all six archives with `-trimpath`, `-buildvcs=false`, and version ldflags.
-3. The build dispatches to this repository:
+On `main` in `recolo-cli-internal`, the release job needs a fine-grained token with `contents: write` on `recolohq/recolo` (stored as `RECOLO_RELEASE_TOKEN` there). Two viable shapes:
 
-```bash
-gh api repos/fullhunt/recolo-cli/dispatches \
-  -f event_type=recolo-release \
-  -f "client_payload[version]=$VERSION"
-```
-
-4. The [`Release`](../.github/workflows/release.yml) workflow creates tag `vX.Y.Z` and the release with notes from the changelog. It is idempotent: an existing release is left alone.
-5. The build uploads the assets to that release, then verifies:
+**A. The internal job creates the release and uploads.**
 
 ```bash
-gh release upload "v$VERSION" dist/* --repo fullhunt/recolo-cli --clobber
-python3 scripts/release.py verify --dir dist
+gh release create "v$VERSION" --repo recolohq/recolo \
+  --title "Recolo CLI v$VERSION" --notes-file notes.md --target main
+gh release upload "v$VERSION" dist/* --repo recolohq/recolo --clobber
 ```
 
-The upload step needs a fine-grained token with `contents: write` on `fullhunt/recolo-cli`. Do not hand-assemble a release: if `verify` fails, the installers are broken for everyone.
+**B. The internal job dispatches, this repository creates it.** The [`Release`](../.github/workflows/release.yml) workflow accepts a `repository_dispatch` of type `recolo-release` with `version` in the payload and creates the release record; the internal job uploads assets afterwards.
 
-6. Refresh the feed from `main` once the release exists:
+Either way the archives must be built with `-trimpath`, `-buildvcs=false`, and the version ldflags, and `checksums.txt` must cover exactly the six archives. A goreleaser configuration that satisfies this:
+
+```yaml
+version: 2
+archives:
+  - formats: [tar.gz]
+    name_template: "recolo_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+```
+
+## What this repository does on a release
+
+`.github/workflows/release.yml` runs on a published release:
+
+1. Waits for `checksums.txt` to appear (the assets arrive after the release record).
+2. Runs `scripts/release.py verify` against the downloaded assets — the same contract the installers use.
+3. Regenerates `feed.xml` from `CHANGELOG.md` and commits it.
+
+A failed verification fails the workflow. Do not hand-assemble a release: if `verify` fails, `install.sh` is broken for everyone on the next release.
+
+## Local checks before dispatching
 
 ```bash
-python3 scripts/release.py feed
-git add feed.xml && git commit -m "release: feed for v$VERSION" && git push
+python3 scripts/release.py notes --version 0.1.0    # CHANGELOG section exists
+python3 -m py_compile scripts/release.py
+bash -n install.sh
+shellcheck install.sh
 ```
 
-## Local checks
-
-Run these before dispatching. They need no network beyond GitHub.
-
-```bash
-python3 scripts/release.py notes --version 0.1.0    # section exists
-bash -n install.sh                                   # installer parses
-shellcheck install.sh                                # if installed
-```
-
-For a full dry run, create the release from a tag, upload the assets, and install from `--version` on each platform. Delete the draft release afterwards.
+For a full dry run, publish a draft release, upload the assets, install from `--version` on each platform, then delete the draft.
