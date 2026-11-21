@@ -1,0 +1,38 @@
+# Load an agent's context in CI. Copy to .github/workflows/ in your repository.
+name: Agent context
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * 1"
+
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    env:
+      RECOLO_ENV: staging
+      RECOLO_INSTALL_DIR: ${{ runner.temp }}/bin
+      RECOLO_API_KEY: ${{ secrets.RECOLO_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Recolo CLI
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/fullhunt/recolo-cli/main/install.sh | bash
+          echo "$RECOLO_INSTALL_DIR" >> "$GITHUB_PATH"
+
+      - name: Check access
+        run: recolo status
+
+      - name: Export the agent's context
+        run: |
+          recolo agents load reviewer --days 7 --json > agent-context.json
+          recolo search "open incident" --limit 20 --json > search.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-context
+          path: |
+            agent-context.json
+            search.json
+          retention-days: 7

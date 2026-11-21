@@ -1,0 +1,7 @@
+# Repository defaults read by `recolo` in this directory and its parents.
+# Names only: never put a key, token, or endpoint here.
+#
+# Written by `recolo context init`; safe to commit.
+context: staging
+project: web
+agent: reviewer

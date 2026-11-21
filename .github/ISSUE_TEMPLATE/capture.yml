@@ -1,0 +1,71 @@
+name: Capture issue
+description: Sessions are missing, incomplete, duplicated, or attributed to the wrong place
+title: "[capture] "
+labels: ["capture"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Capture problems usually depend on the harness version, so include the exact commands and the output of the capture status for that harness.
+
+        Never paste a transcript, a prompt, or an API key. A session ID is enough.
+
+  - type: dropdown
+    id: harness
+    attributes:
+      label: Harness
+      options:
+        - Claude Code
+        - Codex
+        - Pi
+        - OpenCode
+        - Cursor
+        - Copilot
+        - Antigravity
+    validations:
+      required: true
+
+  - type: input
+    id: harness-version
+    attributes:
+      label: Harness version
+      description: For example `claude --version`, `codex --version`, `pi --version`.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: Symptom
+      multiple: true
+      options:
+        - Session never appears
+        - Session appears late
+        - Session is incomplete (missing events or tool calls)
+        - Session is duplicated
+        - Wrong agent, project, or workspace
+        - Events appear out of order
+        - Capture stops after an upgrade
+    validations:
+      required: true
+
+  - type: textarea
+    id: status
+    attributes:
+      label: Capture status
+      description: Output of `recolo <harness> capture status` (or `recolo capture status`), plus `recolo doctor`.
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: session
+    attributes:
+      label: Session ID
+      description: The Recolo conversation ID, if the session was captured at all.
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Recent changes to your config, a proxy, a VPN, or multiple machines on one workspace.

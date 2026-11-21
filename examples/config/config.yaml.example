@@ -1,0 +1,9 @@
+# Written by `recolo config init`. Keep this file private.
+#
+# An environment name selects the endpoint. There is no base URI setting.
+# Precedence: --env/--key, then RECOLO_ENV/RECOLO_API_KEY, then this file.
+environment: production      # production (default) | staging | dev
+api_key: rec_replace_me      # create one in the Recolo console
+
+# Added on first use; identifies this machine in `recolo devices`.
+# device_id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx

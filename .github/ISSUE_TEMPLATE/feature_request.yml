@@ -1,0 +1,61 @@
+name: Feature request
+description: Suggest a command, flag, or behavior for the CLI
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem before the solution. If the API already supports it, say so — that is the fastest path to a new command.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight
+      options:
+        - label: I searched existing issues and discussions for this request
+          required: true
+        - label: This is not a security report
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and where does the current CLI get in the way?
+      placeholder: |
+        I want to diff an agent's memory between two backups, but `recolo backups` only restores.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: The command, flag, or output you would expect. Shell syntax is welcome.
+      placeholder: |
+        recolo backups diff 12 15 --agent reviewer
+      render: shell
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: How you work around it today, or what you tried.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - agents / memory
+        - projects / files / knowledge
+        - search
+        - conversations / capture
+        - backups / restore
+        - devices / telemetry
+        - ui
+        - config / auth
+        - output, flags, or scripting
+        - other

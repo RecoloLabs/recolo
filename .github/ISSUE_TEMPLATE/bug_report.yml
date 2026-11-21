@@ -1,0 +1,92 @@
+name: Bug report
+description: Something in the CLI is broken or behaves unexpectedly
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Search [existing issues](https://github.com/fullhunt/recolo-cli/issues?q=is%3Aissue) first.
+
+        For security problems, stop here and read [SECURITY.md](../blob/main/SECURITY.md) — do not file a public issue.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight
+      options:
+        - label: I searched existing issues and this is not a duplicate
+          required: true
+        - label: I am on the latest release (`recolo --version`)
+          required: true
+        - label: This is one bug, not a feature request or a support question
+          required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: The command, what it printed, and what it did instead of what you expected.
+      placeholder: |
+        `recolo agents load reviewer` printed an empty knowledge index, though the console shows two documents.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. recolo config init --env staging
+        2. recolo agents create test-agent --purpose "demo"
+        3. recolo agents load test-agent
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Diagnostics
+      description: Output of `recolo doctor`. It reports scope, endpoints, and counters — never keys, prompts, or transcripts.
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `recolo --version`
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Platform
+      options:
+        - Linux (amd64)
+        - Linux (arm64)
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Windows (amd64)
+        - Windows (arm64)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Which deployment — `production`, `staging`, or `dev`? Never include your API key.
+      placeholder: production

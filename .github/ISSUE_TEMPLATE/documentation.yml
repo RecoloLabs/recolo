@@ -1,0 +1,37 @@
+name: Documentation
+description: Report a gap or an error in the docs, README, or install instructions
+title: "[docs] "
+labels: ["documentation"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where
+      description: URL, file path, or command whose `--help` text is wrong.
+      placeholder: https://recolo.sh/docs/cli
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording
+      description: Optional. A paste-ready paragraph is the fastest fix.
+
+  - type: checkboxes
+    id: area
+    attributes:
+      label: Area
+      options:
+        - label: Install or upgrade
+        - label: Configuration or API keys
+        - label: Command reference
+        - label: Capture setup
+        - label: Examples
