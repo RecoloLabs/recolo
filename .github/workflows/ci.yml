@@ -1,0 +1,49 @@
+# Keeps the repo honest between releases: everything here must parse, the
+# installers must be syntactically valid, and feed.xml must match CHANGELOG.md.
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: YAML parses
+        run: |
+          python3 - <<'EOF'
+          import pathlib, sys, yaml
+          bad = 0
+          for p in sorted(pathlib.Path('.').rglob('*')):
+              if p.suffix in ('.yml', '.yaml') and '.git' not in p.parts:
+                  try:
+                      yaml.safe_load(p.read_text())
+                  except Exception as e:
+                      print(f'{p}: {e}'); bad += 1
+          sys.exit(1 if bad else 0)
+          EOF
+
+      - name: install.sh parses
+        run: bash -n install.sh
+
+      - name: install.ps1 parses
+        run: pwsh -NoProfile -Command "[void][scriptblock]::Create((Get-Content -Raw install.ps1))"
+
+      - name: release.py compiles
+        run: python3 -m py_compile scripts/release.py
+
+      - name: feed.xml matches CHANGELOG.md
+        run: |
+          python3 scripts/release.py feed --out /tmp/feed.xml
+          mask() { sed -E 's#<updated>[^<]*</updated>#<updated>TS</updated>#' "$1"; }
+          mask /tmp/feed.xml > /tmp/feed.masked
+          mask feed.xml > /tmp/committed.masked
+          diff /tmp/committed.masked /tmp/feed.masked || {
+            echo "feed.xml is stale — run: python3 scripts/release.py feed"; exit 1; }

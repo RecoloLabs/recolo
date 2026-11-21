@@ -10,6 +10,8 @@ This repository is the public home of the CLI: installers, release notes, exampl
 
 **Documentation:** [recolo.sh/docs](https://recolo.sh/docs)
 
+<p align="center"><img src="./assets/hero.svg" alt="recolo agents, remember, and search in a terminal" width="720"></p>
+
 ## Install
 
 **Linux and macOS (recommended):**
@@ -120,8 +122,12 @@ Four destinations (Now, Work, Memory, System), a transcript reader with review a
 
 ## Examples
 
-- [`examples/config/config.yaml.example`](./examples/config/config.yaml.example) — config file shape
-- [`examples/ci/recolo.yml`](./examples/ci/recolo.yml) — a workflow that reads agents from CI
+Starting points in [`examples/`](./examples/README.md):
+
+- [`capture/`](./examples/capture/) — the hooks `recolo claude` writes into Claude Code's `settings.json`
+- [`api/`](./examples/api/) — curl scripts that call the API without the CLI
+- [`config/`](./examples/config/) — the config file shape
+- [`ci/`](./examples/ci/) — a workflow that reads agents from CI
 
 ## Reporting bugs
 

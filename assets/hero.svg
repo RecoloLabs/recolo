@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" font-family="'SF Mono',Menlo,Consolas,monospace">
+  <defs>
+    <clipPath id="win"><rect x="0" y="0" width="760" height="330" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#win)">
+    <rect width="760" height="330" fill="#0d1117"/>
+    <rect width="760" height="36" fill="#161b22"/>
+    <circle cx="22" cy="18" r="6" fill="#ff5f57"/>
+    <circle cx="42" cy="18" r="6" fill="#febc2e"/>
+    <circle cx="62" cy="18" r="6" fill="#28c840"/>
+    <text x="380" y="23" fill="#8b949e" font-size="12" text-anchor="middle">recolo ui</text>
+
+    <text x="24" y="68" fill="#e6edf3" font-size="13">$ recolo agents</text>
+    <text x="24" y="90" fill="#8b949e" font-size="13">NAME          TEAM        CREATED</text>
+    <text x="24" y="110" fill="#e6edf3" font-size="13"><tspan fill="#7ee787">soc-analyst</tspan>  detection   2026-11-06</text>
+    <text x="24" y="130" fill="#e6edf3" font-size="13">reviewer      —           2026-11-12</text>
+
+    <text x="24" y="164" fill="#e6edf3" font-size="13">$ recolo agents remember soc-analyst "Shipped the playbook" \</text>
+    <text x="24" y="184" fill="#e6edf3" font-size="13">    --section decisions</text>
+    <text x="24" y="204" fill="#8b949e" font-size="13">recorded in today&#39;s log (1 line, decisions)</text>
+
+    <text x="24" y="238" fill="#e6edf3" font-size="13">$ recolo search playbook --limit 2</text>
+    <text x="24" y="258" fill="#e6edf3" font-size="13">soc-analyst  knowledge/playbooks/escalation.md:14</text>
+    <text x="24" y="278" fill="#8b949e" font-size="13">&#8230;escalate to the platform team after 30 minutes&#8230;</text>
+    <text x="24" y="298" fill="#e6edf3" font-size="13">reviewer     memory.md:31</text>
+
+    <text x="24" y="322" fill="#58a6ff" font-size="12">recolo.sh/docs &#8212; agents, memory, projects, sessions, capture</text>
+  </g>
+  <rect x="0.5" y="0.5" width="759" height="329" rx="12" fill="none" stroke="#30363d"/>
+</svg>
