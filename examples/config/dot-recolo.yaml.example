@@ -2,6 +2,8 @@
 # Names only: never put a key, token, or endpoint here.
 #
 # Written by `recolo context init`; safe to commit.
+# Replace these example names with existing contexts, projects, and agents.
+# Use `recolo context list` to find your configured context names.
 context: staging
 project: web
-agent: reviewer
+agent: recall-worker

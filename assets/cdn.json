@@ -1,0 +1,28 @@
+{
+  "description": "Recolo v3 public repository media. Example agent and decision; illustrative workflow, not a terminal recording.",
+  "assets": [
+    {
+      "name": "memory-cycle.gif",
+      "url": "https://dkh9ehwkisc4.cloudfront.net/static/recolo/files/b1e79955-6dc3-4178-86ec-83448a8ffc97-memory-cycle.gif",
+      "sha256": "6d28d0f68213cae18d927bac75940e295a069f846157dc10c77bd2cef7e5b424",
+      "bytes": 133506,
+      "contentType": "image/gif",
+      "local": "assets/memory-cycle.gif"
+    },
+    {
+      "name": "social-preview.png",
+      "url": "https://dkh9ehwkisc4.cloudfront.net/static/recolo/files/b661cd1f-4607-4bbe-919b-799ae8023abe-social-preview.png",
+      "sha256": "8a4029ccc3ac86d290dd9f4ac7c14fff79e3d02ddcd4937856d37c71f49eb5b8",
+      "bytes": 69536,
+      "contentType": "image/png",
+      "local": "assets/social-preview.png"
+    },
+    {
+      "name": "memory-cycle.mp4",
+      "url": "https://dkh9ehwkisc4.cloudfront.net/static/recolo/files/16a4c4ec-00f2-4755-bf21-06b6c64b452f-memory-cycle.mp4",
+      "sha256": "80f4f1357f78db65b53568cc133a0698540fe033ff65bdfef239fbad86f9c1e5",
+      "bytes": 112000,
+      "contentType": "video/mp4"
+    }
+  ]
+}

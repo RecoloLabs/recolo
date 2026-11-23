@@ -6,7 +6,7 @@ Starting points, not generated config. Adjust before use; every file here is saf
 | --- | --- |
 | [`capture/`](./capture/) | The hooks `recolo claude` writes into Claude Code's `settings.json` to forward a session |
 | [`api/`](./api/) | Shell scripts that call the Recolo API directly, for machines without the CLI |
-| [`config/`](./config/) | The config file shape for `~/.recolo/config.yaml` and `~/.recolo/.recolo.yaml` |
+| [`config/`](./config/) | User configuration in `~/.recolo/config.yaml` and project defaults in a repository's `.recolo.yaml` |
 | [`ci/`](./ci/) | A GitHub Actions workflow that reads agents from CI |
 
-The API reference with every endpoint, field, and limit lives at [recolo.sh/docs](https://recolo.sh/docs). Anything the CLI can do is also available over plain HTTP with an `X-API-KEY` header.
+The API reference lives at [recolo.sh/docs](https://recolo.sh/docs). Agent memory and workspace data are also available over HTTP with an `X-API-KEY` header.

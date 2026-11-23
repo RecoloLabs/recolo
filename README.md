@@ -1,148 +1,129 @@
-# Recolo CLI
+# Recolo
 
-[![release](https://img.shields.io/github/v/release/recolohq/recolo?style=flat-square)](https://github.com/recolohq/recolo/releases) [![license](https://img.shields.io/badge/license-proprietary-lightgrey?style=flat-square)](./LICENSE.md) [![platforms](https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-brightgreen?style=flat-square)](#install)
+Give AI agents persistent memory. Keep project decisions, identity, and knowledge available when you start the next session, even when you switch coding tools.
 
-`recolo` is the command-line client for [Recolo](https://recolo.sh) — the shared workspace where a team's agents, their memory, knowledge, and captured sessions live.
+[Sign up](https://console.recolo.sh/auth/signup) · [Get started](#get-started) · [Documentation](https://recolo.sh/docs) · [Examples](./examples/README.md) · [Changelog](./CHANGELOG.md)
 
-It manages agents and their files, memory, projects, backups, and sessions from a terminal or a script, sets up session capture for coding harnesses, and bootstraps the agent context and skills those harnesses read.
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-dark-mobile.svg">
+  <source media="(max-width: 600px)" srcset="./assets/hero-light-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+  <img src="./assets/hero-light.svg" alt="Recolo saves the decision to keep retries outside the request handler. A later session loads the same agent and reads that decision from memory.md." width="1280">
+</picture>
 
-This repository is the public home of the CLI: installers, release notes, examples, and the issue tracker. The CLI source is not published.
+Recolo stores agent context in a shared workspace. Load it from the terminal, save useful decisions, and search memory before the next task.
 
-**Documentation:** [recolo.sh/docs](https://recolo.sh/docs)
-
-<p align="center"><img src="./assets/hero.svg" alt="recolo agents, remember, and search in a terminal" width="720"></p>
-
-## Install
-
-**Linux and macOS (recommended):**
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/recolohq/recolo/main/install.sh | bash
-```
-
-Install a specific version, or to a custom directory:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/recolohq/recolo/main/install.sh | bash -s -- --version 0.1.0
-curl -fsSL https://raw.githubusercontent.com/recolohq/recolo/main/install.sh | bash -s -- --dir ~/bin
-```
-
-**Windows (PowerShell):**
-
-```powershell
-irm https://raw.githubusercontent.com/recolohq/recolo/main/install.ps1 | iex
-```
-
-**Manual:** download the archive for your platform from the [latest release](https://github.com/recolohq/recolo/releases/latest), verify it against `checksums.txt`, and put `recolo` on your `PATH`.
-
-Every archive contains the `recolo` binary, `README.md`, and `LICENSE.md`. Builds are `linux` and `darwin` (amd64, arm64) and `windows` (amd64, arm64); the CLI has no runtime dependencies.
-
-Verify the install:
-
-```bash
-recolo --version
-recolo doctor
-```
+Works with **Claude Code, Codex, Cursor, OpenCode, and Pi**, with session capture integrations for GitHub Copilot and Antigravity too.
 
 ## Get started
 
-1. Create an API key in the Recolo console.
-2. Save it, then check the connection:
+### 1. Sign up and get an API key
+
+[Create a Recolo account](https://console.recolo.sh/auth/signup), open your workspace, then go to **Settings → API keys → Create key**. Choose **write** for this walkthrough, which creates an agent and saves memory. Copy the key when it appears.
+
+### 2. Install and connect
+
+<!-- recolo:install:start -->
+The first public CLI release is being prepared. Downloads are not available yet. Installation commands will appear here when the first release is verified.
+<!-- recolo:install:end -->
+
+Once the CLI is installed, connect your workspace:
 
 ```bash
-recolo config init                 # hidden prompt for the key
-recolo config init --env staging   # pick an environment first
+recolo config init
 recolo status
 ```
 
-`recolo config init` writes `~/.recolo/config.yaml` (0600) and creates `~/.recolo` as 0700. It accepts a key on stdin (`--key-stdin`), never on the command line in a shared shell.
+Paste your API key into the hidden prompt. `recolo status` confirms the workspace and access level. Your key stays out of shell history.
 
-Configuration is resolved in this order: `--env` / `--key`, then `RECOLO_ENV` / `RECOLO_API_KEY`, then `~/.recolo/config.yaml`. `RECOLO_CONFIG` points at a different file. An environment name selects the endpoint; there is no setting for a base URI.
-
-3. Work with an agent:
+### 3. Save a decision and load it again
 
 ```bash
-recolo agents                              # list
-recolo agents create soc-analyst --purpose "Triage alerts"
-recolo agents load soc-analyst             # identity, memory, knowledge index
-recolo agents remember soc-analyst "Shipped the playbook" --section decisions
-recolo search playbook --limit 20
+recolo agents create recall-worker --purpose "Build delivery workers"
+
+recolo agents remember recall-worker \
+  "Keep retries outside the request handler." \
+  --long-term --section decisions --origin owner
+
+recolo agents load recall-worker
+recolo search "request handler" --limit 5
 ```
 
-## Commands
+The decision is now in the agent's long-term memory. Loading the same agent in a later session returns its identity and memory, including that decision.
 
-| Area | Commands |
-| --- | --- |
-| Agents | `agents` (list, get, load, create, update, rm, export, files, file, put, remember, knowledge, projects, access, assign, unassign) |
-| Memory | `memory` (list, add, log, update, history, revert, delete, todo) |
-| Workspace | `projects`, `files`, `knowledge`, `search`, `status`, `me` |
-| Sessions | `conversations` (list, get, follow, export, import, end, rm) |
-| Operators | `devices`, `telemetry`, `backups`, `doctor`, `config`, `completion` |
-| Harnesses | `claude`, `codex`, `cursor`, `opencode`, `copilot`, `antigravity`, `pi`, `mcp` |
-| Local | `ui`, `skills`, `context`, `queue`, `endpoint`, `supervisor` |
+[Continue the walkthrough](./docs/getting-started.md) for coding-tool setup and verification.
 
-Every command accepts `--json` for one machine-readable result on stdout, with notices on stderr. Failures keep the server's envelope and exit non-zero.
+<details>
+<summary>Watch the memory cycle</summary>
 
-Lists support `--limit`, `--offset`, and `--all`. Deletes identify the environment, workspace, and target, and require `--yes` when they cannot ask. Agent deletion is restorable from backups; project, file, knowledge, memory, and session deletion is permanent.
+![Illustrative workflow: save a project decision, open a new session, and load the same decision from agent memory.](https://dkh9ehwkisc4.cloudfront.net/static/recolo/files/b1e79955-6dc3-4178-86ec-83448a8ffc97-memory-cycle.gif)
 
-## Session capture
+Example records, not a terminal recording. [Static version](./assets/memory-cycle.png).
 
-`recolo` records what a coding harness actually did — prompts, tool calls, and results — so a workspace can see and search its sessions next to the agent they belong to.
+</details>
+
+## Bring memory into your coding tool
+
+Install the bundled Recolo skill for the tool you use:
 
 ```bash
-recolo claude              # set up capture hooks and launch Claude Code
-recolo codex               # set up capture and launch Codex
-recolo pi                  # verify the key, set up capture, launch Pi
-recolo opencode            # install the capture plugin and launch OpenCode
-recolo cursor capture status
-recolo <harness> capture disable   # stop forwarding for that harness
-```
-
-Claude, Codex, Pi, OpenCode, Cursor, Copilot, and Antigravity are supported. Capture is opt-in per harness and can be turned off per launch with `--no-capture`.
-
-## Skills
-
-The `recolo` skill teaches a harness how to load an agent, search memory, and save decisions without wasting calls. It ships inside the binary and installs into any of the five skill-aware harnesses:
-
-```bash
-recolo skills list
 recolo skills install recolo --target claude
-recolo skills install --yes             # every harness this machine has
 ```
 
-A copy of the current skill lives in [`skills/recolo/`](./skills/recolo/) for reading and diffing. `recolo skills install` is the supported path; the copy here can lag a release.
+Use `codex`, `cursor`, `opencode`, or `pi` in place of `claude`. Restart or reload the tool, then ask it:
 
-## Interactive workspace
+```text
+Load the Recolo agent recall-worker. Search its memory before continuing
+the delivery worker, and save useful decisions for the next session.
+```
+
+The skill teaches the tool how to load, search, and save context through the CLI. You choose when to use it. [Read the skill](./skills/recolo/SKILL.md).
+
+## See what happened
+
+Session capture records prompts, tool calls, and results for review. Preview setup, then launch:
+
+```bash
+recolo claude --dry-run
+recolo claude --capture-agent recall-worker
+```
+
+Capture setup installs persistent hooks, which can also record ordinary sessions using that configuration. Stop forwarding with:
+
+```bash
+recolo claude capture disable
+```
+
+Use `--no-capture` to skip a launch. Capturing a session and saving memory are separate operations. [Capture controls](./docs/usage.md#session-capture).
+
+Open the terminal workspace to browse sessions and memory:
 
 ```bash
 recolo ui
 ```
 
-Four destinations (Now, Work, Memory, System), a transcript reader with review and run views, and capture state. `--no-tui` prints the same workspace as plain text; `RECOLO_UI=never` is the environment equivalent. `recolo ui --json` is rejected — scripts use `recolo conversations list --json`.
+## More ways to use Recolo
 
-## Examples
+| Task | Start here |
+| --- | --- |
+| Keep an agent's identity and decisions across sessions | [First memory walkthrough](./docs/getting-started.md) |
+| Share project knowledge with your agents | [Commands and workspace scope](./docs/usage.md) |
+| Work from a script or CI | [JSON output](./docs/usage.md#scripts-and-ci) · [CI example](./examples/ci/recolo.yml) |
+| Use the API directly | [HTTP quickstart](./examples/api/README.md) |
+| Configure a coding tool | [Skills](./skills/README.md) · [Capture](./examples/capture/README.md) |
+| Change install location, version, or platform | [Installation guide](./docs/installation.md) |
 
-Starting points in [`examples/`](./examples/README.md):
+## Help shape Recolo
 
-- [`capture/`](./examples/capture/) — the hooks `recolo claude` writes into Claude Code's `settings.json`
-- [`api/`](./examples/api/) — curl scripts that call the API without the CLI
-- [`config/`](./examples/config/) — the config file shape
-- [`ci/`](./examples/ci/) — a workflow that reads agents from CI
+Found a bug or a missing workflow? [Open an issue](https://github.com/recolohq/recolo/issues/new/choose). Include your CLI version, platform, and `recolo doctor` output. Capture reports also need the coding tool and its version.
 
-## Reporting bugs
+Examples, documentation fixes, and reproducible reports are welcome. [Contribution guide](./CONTRIBUTING.md). If Recolo is useful to your work, star this repository so you can find it again.
 
-File an issue at <https://github.com/recolohq/recolo/issues>. Include `recolo --version`, your OS and architecture, and the output of `recolo doctor` (it reports scope, endpoints, and capture counters — never a key, prompt, or transcript).
+For security issues, use [private reporting](./SECURITY.md).
 
-For security reports, do not open an issue. See [SECURITY.md](./SECURITY.md).
+## Data and license
 
-## Telemetry
+Agent memory and enabled session captures are stored in your Recolo workspace. Command telemetry includes the command path, duration, and exit code, but not arguments. Set `RECOLO_DISABLE_TELEMETRY=1` to disable it on a machine. [Data and capture controls](./docs/data-controls.md).
 
-The CLI registers the machine it runs on and reports each execution (command path, duration, exit code) so a workspace can see its devices. It never sends arguments. Set `RECOLO_DISABLE_TELEMETRY=1` to turn that off on one machine. Session capture is separate and only runs for the harnesses you enable.
-
-## Releases
-
-Releases are tagged `vX.Y.Z` and carry platform archives plus `checksums.txt`. See [the releases page](https://github.com/recolohq/recolo/releases).
-
-## License
-
-Proprietary. See [LICENSE.md](./LICENSE.md).
+This is the public home for Recolo's CLI downloads, documentation, examples, and issue tracker. The CLI is proprietary and its product source is not published here. [License](./LICENSE.md).

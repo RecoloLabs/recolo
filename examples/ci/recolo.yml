@@ -10,7 +10,7 @@ jobs:
   context:
     runs-on: ubuntu-latest
     env:
-      RECOLO_ENV: staging
+      RECOLO_ENV: production
       RECOLO_INSTALL_DIR: ${{ runner.temp }}/bin
       RECOLO_API_KEY: ${{ secrets.RECOLO_API_KEY }}
     steps:
@@ -26,8 +26,8 @@ jobs:
 
       - name: Export the agent's context
         run: |
-          recolo agents load reviewer --days 7 --json > agent-context.json
-          recolo search "open incident" --limit 20 --json > search.json
+          recolo agents load recall-worker --days 7 --json > agent-context.json
+          recolo search "request handler" --limit 20 --json > search.json
 
       - uses: actions/upload-artifact@v4
         with:

@@ -4,8 +4,8 @@ contact_links:
     url: https://recolo.sh/docs
     about: Command reference, configuration, capture setup, and API guides
   - name: Recolo console
-    url: https://recolo.sh
-    about: Create an API key, manage agents, or open a support conversation
+    url: https://console.recolo.sh/auth/signup
+    about: Sign up, open your workspace, and create an API key
   - name: Security report
     url: https://github.com/recolohq/recolo/security/advisories/new
     about: Report a vulnerability privately. Never open a public issue for a security problem.

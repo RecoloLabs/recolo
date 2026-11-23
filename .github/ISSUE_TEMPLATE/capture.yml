@@ -26,6 +26,22 @@ body:
       required: true
 
   - type: input
+    id: version
+    attributes:
+      label: Recolo version
+      description: Output of `recolo --version`.
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Operating system and architecture, for example macOS ARM64 or Windows AMD64.
+    validations:
+      required: true
+
+  - type: input
     id: harness-version
     attributes:
       label: Harness version
@@ -53,7 +69,7 @@ body:
     id: status
     attributes:
       label: Capture status
-      description: Output of `recolo <harness> capture status` (or `recolo capture status`), plus `recolo doctor`.
+      description: Output of `recolo <harness> capture status`, plus `recolo doctor`. Review and redact private resource names before posting.
       render: shell
     validations:
       required: true

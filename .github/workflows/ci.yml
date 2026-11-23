@@ -16,6 +16,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install YAML checker
+        run: python3 -m pip install PyYAML
+
+      - name: Public release and documentation checks
+        run: python3 -m unittest discover -s tests -v
+
       - name: YAML parses
         run: |
           python3 - <<'EOF'

@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# Call the Recolo API directly — for machines without the recolo CLI.
-# Every request needs an API key in X-API-KEY; issue one in the console or via
-# POST /v1/workspaces/me/keys. See https://recolo.sh/docs for the full reference.
+# Call the Recolo API directly, without the recolo CLI.
+# Create a write-scoped key in the console. The example creates recall-worker
+# and saves one long-term decision. Use a fresh example agent name if it exists.
 set -euo pipefail
+
+command -v curl >/dev/null || { printf 'curl is required\n' >&2; exit 1; }
+command -v jq >/dev/null || { printf 'jq is required\n' >&2; exit 1; }
 
 : "${RECOLO_API_URL:?set RECOLO_API_URL, e.g. https://api.recolo.sh}"
 : "${RECOLO_API_KEY:?set RECOLO_API_KEY, a rec_... key}"
@@ -14,17 +17,17 @@ curl -fsS "${header[@]}" "$RECOLO_API_URL/v1/status" | jq
 
 # Create an agent.
 curl -fsS -X POST "${header[@]}" "$RECOLO_API_URL/v1/agents" -d '{
-  "name": "soc-analyst",
-  "purpose": "Triage alerts",
-  "team": "detection"
+  "name": "recall-worker",
+  "purpose": "Build delivery workers"
 }' | jq
 
-# Write one memory line into the agent's day log.
-curl -fsS -X POST "${header[@]}" "$RECOLO_API_URL/v1/agents/soc-analyst/remember" -d '{
-  "note": "Escalated the ticket to platform",
-  "section": "todo",
+# Save the same decision used in the CLI walkthrough.
+curl -fsS -X POST "${header[@]}" "$RECOLO_API_URL/v1/agents/recall-worker/remember" -d '{
+  "note": "Keep retries outside the request handler.",
+  "long_term": true,
+  "section": "decisions",
   "origin": "owner"
 }' | jq
 
 # Search every file of every agent in the workspace.
-curl -fsS "${header[@]}" "$RECOLO_API_URL/v1/search?q=playbook" | jq
+curl -fsS --get "${header[@]}" --data-urlencode 'q=request handler' "$RECOLO_API_URL/v1/search" | jq
