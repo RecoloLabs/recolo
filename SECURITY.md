@@ -6,7 +6,7 @@ Thanks for helping keep Recolo and its users safe.
 
 **Do not open a public issue for a security problem.**
 
-Report privately through GitHub's [private vulnerability reporting](https://github.com/recolohq/recolo/security/advisories/new). That channel is visible only to the maintainers.
+Report privately through GitHub's [private vulnerability reporting](https://github.com/RecoloLabs/recolo/security/advisories/new). That channel is visible only to the maintainers.
 
 Please include:
 
@@ -15,7 +15,7 @@ Please include:
 - Affected `recolo --version`, OS, and architecture
 - Whether an API key or customer data could have been exposed
 
-If you cannot use GitHub advisories, open a normal issue that says only "I have a security report, please contact me" — with no details — and a maintainer will follow up.
+If you cannot use GitHub advisories, open a normal issue that says only "I have a security report, please contact me", with no details, and a maintainer will follow up.
 
 ## What is in scope
 

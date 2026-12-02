@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "recolo",
+  "description": "Self-improving memory for coding agents",
+  "owner": {
+    "name": "Recolo",
+    "url": "https://recolo.sh"
+  },
+  "plugins": [
+    {
+      "name": "recolo",
+      "description": "Load, search, and save Recolo agent memory from Claude Code: the Recolo skill plus the Recolo MCP server",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://docs.recolo.sh/guides/claude-code"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "mcp": {
+    "recolo": {
+      "type": "remote",
+      "url": "https://api.recolo.sh/mcp",
+      "enabled": true
+    }
+  }
+}

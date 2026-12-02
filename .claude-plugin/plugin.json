@@ -1,0 +1,11 @@
+{
+  "name": "recolo",
+  "description": "Self-improving memory for coding agents: the Recolo skill and MCP server",
+  "author": {
+    "name": "Recolo",
+    "url": "https://recolo.sh"
+  },
+  "homepage": "https://docs.recolo.sh",
+  "repository": "https://github.com/RecoloLabs/recolo",
+  "keywords": ["memory", "agents", "mcp"]
+}

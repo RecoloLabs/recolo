@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report. Search [existing issues](https://github.com/recolohq/recolo/issues?q=is%3Aissue) first.
+        Thanks for the report. Search [existing issues](https://github.com/RecoloLabs/recolo/issues?q=is%3Aissue) first.
 
-        For security problems, stop here and read [SECURITY.md](../blob/main/SECURITY.md) — do not file a public issue.
+        For security problems, stop here and read [SECURITY.md](../blob/main/SECURITY.md). Do not file a public issue.
 
   - type: checkboxes
     id: preflight
@@ -56,7 +56,7 @@ body:
     id: doctor
     attributes:
       label: Diagnostics
-      description: Output of `recolo doctor`. It reports scope, endpoints, and counters — never keys, prompts, or transcripts.
+      description: Output of `recolo doctor`. It reports scope, endpoints, and counters, never keys, prompts, or transcripts.
       render: shell
     validations:
       required: true
@@ -88,5 +88,5 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Which deployment — `production`, `staging`, or `dev`? Never include your API key.
+      description: Which deployment (`production`, `staging`, or `dev`)? Never include your API key.
       placeholder: production

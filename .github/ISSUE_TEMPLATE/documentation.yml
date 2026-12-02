@@ -8,7 +8,7 @@ body:
     attributes:
       label: Where
       description: URL, file path, or command whose `--help` text is wrong.
-      placeholder: https://recolo.sh/docs/cli
+      placeholder: https://docs.recolo.sh/cli/overview
     validations:
       required: true
 

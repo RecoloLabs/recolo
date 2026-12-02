@@ -2,11 +2,25 @@
 
 Recolo ships standalone binaries for macOS, Linux, and Windows, on Intel/AMD64 and ARM64. The CLI has no runtime dependencies. Your coding tool is installed separately.
 
-The [README](../README.md#2-install-and-connect) shows current public download availability and, once available, the direct install commands. The installers in this checkout require published release assets; they cannot install an unpublished build.
+## Install
+
+macOS and Linux:
+
+```bash
+curl -fsSL https://recolo.sh/install.sh | bash
+```
+
+Windows PowerShell:
+
+```powershell
+irm https://recolo.sh/install.ps1 | iex
+```
+
+The installer picks the archive for your platform and checks it against the release's `checksums.txt`.
 
 ## Install from this checkout
 
-After a release is published, run the installer for your platform from the repository directory.
+You can also run the installers from a clone of this repository.
 
 macOS or Linux:
 
@@ -38,7 +52,7 @@ bash install.sh --version X.Y.Z --dir "$HOME/bin"
 
 ## Manual installation
 
-Once releases are available, choose the archive that matches your machine:
+Choose the archive that matches your machine:
 
 | Platform | Architecture | Archive |
 | --- | --- | --- |
@@ -55,12 +69,12 @@ Download the archive and `checksums.txt` from the same release. Verify the archi
 
 ```bash
 recolo --version
-recolo config init
+recolo login
 recolo status
 recolo doctor
 ```
 
-`config init` accepts the API key through a hidden prompt. Follow [Get started](./getting-started.md) to sign up, create the key, and save your first decision.
+`recolo login` opens the console so you can sign in or create a free account and approve this machine. For CI and scripts, use a console API key with `recolo config init` or `RECOLO_API_KEY` instead. Follow [Get started](./getting-started.md) for the rest of the setup.
 
 ## Remove the CLI
 

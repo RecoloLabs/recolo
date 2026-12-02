@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Install the Recolo CLI from GitHub releases.
 #
-#   curl -fsSL https://raw.githubusercontent.com/recolohq/recolo/main/install.sh | bash
+#   curl -fsSL https://recolo.sh/install.sh | bash
 #   curl -fsSL ... | bash -s -- --version 0.1.0 --dir ~/bin
 #
 # Environment: RECOLO_INSTALL_DIR, RECOLO_VERSION, RECOLO_REPO.
 set -euo pipefail
 
-REPO="${RECOLO_REPO:-recolohq/recolo}"
+REPO="${RECOLO_REPO:-RecoloLabs/recolo}"
 VERSION="${RECOLO_VERSION:-latest}"
 DIR="${RECOLO_INSTALL_DIR:-$HOME/.local/bin}"
 

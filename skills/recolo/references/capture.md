@@ -3,7 +3,7 @@
 Memory operations do not require capture. `recolo claude` configures persistent
 Claude hooks and installs the skill before launching. Those hooks also apply
 to ordinary Claude sessions using the same configuration. `recolo pi` installs
-and updates the bundled Pi extension and skill. Use `--capture-agent NAME` on a launcher
+and updates the bundled Pi extension and skill. Use `--agent NAME` on a launcher
 to attribute capture; load the agent's context separately with `agents load`.
 
 Capture forwards messages, tool calls, provider requests, and token usage.
@@ -57,5 +57,5 @@ List search covers session IDs and prompts, not every message. Get searches
 events inside a selected session. Follow and export use ingestion sequence
 order; imported timestamps can be out of order. Import retries use stable
 dedupe keys. Diagnostics report batch acknowledgment/failure for the selected
-credential without storing transcript content. Importing history does not enable
-live capture. Use the selected tool's capture status to inspect its integration.
+credential without storing transcript content. Live capture supports Pi and
+Claude; importing Codex history does not enable a Codex live-capture launcher.

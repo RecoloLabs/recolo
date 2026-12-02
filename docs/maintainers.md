@@ -7,10 +7,10 @@ The repository presents the CLI, its supported installation paths, and one compl
 Use this description:
 
 ```text
-Persistent memory and identity for AI coding agents. Works with Claude Code, Codex, Cursor, OpenCode, and Pi.
+Self-improving memory for coding agents. Works with Claude Code, Codex, Cursor, OpenCode, Pi, Copilot, and Antigravity.
 ```
 
-Set the website to `https://recolo.sh`. Suggested topics: `ai-agents`, `agent-memory`, `cli`, `developer-tools`, `claude-code`, `codex`, `cursor`, `mcp`.
+Set the website to `https://recolo.sh`. Topics: `ai-agents`, `agent-memory`, `llm`, `cli`, `developer-tools`, `claude-code`, `codex`, `cursor`, `mcp`. Turn the wiki off and Discussions on.
 
 Upload [social-preview.png](../assets/social-preview.png) as the repository social preview in GitHub settings. GitHub does not automatically use an image from the README as the repository social preview. The [asset inventory](../assets/README.md) includes static and motion versions for sharing.
 
@@ -25,7 +25,7 @@ Keep Issues enabled and provide the labels used by the forms: `bug`, `capture`, 
 - Run the README workflow on fresh macOS, Linux, and Windows installations. Verify the selected workspace, save/load/search, and the coding-tool handoff.
 - Check installer PATH guidance and recovery from an invalid key. Verify capture status and disable with a test session.
 
-The README intentionally shows an availability notice until verified assets exist. A version heading in the changelog alone does not establish download availability. A prerelease does not enable stable-install instructions.
+The README shows the `recolo.sh/install.sh` and `recolo.sh/install.ps1` commands. Those URLs must resolve to this repository's installers, and a verified stable release must exist, before the repository is linked publicly. A prerelease does not count.
 
 ## Review and share
 
@@ -33,4 +33,4 @@ Read the README on GitHub in light and dark themes, on desktop and phone. Both h
 
 Share the complete save/load example and a direct link to Get started. Describe the result a developer can reproduce. Do not add fabricated usage counts, testimonials, performance claims, or open-source license badges.
 
-For release updates, keep the command examples, skill references, data controls, and issue forms aligned with the binary. The public CI checks release gating and repository links; actual sign-up, authorization, and cross-platform install behavior still need verification against the published product.
+At every release, copy `skills/recolo` from the CLI's embedded skill so the public copy teaches the same commands. Keep the command examples, skill references, data controls, and issue forms aligned with the binary. The public CI checks release gating and repository links; actual sign-up, authorization, and cross-platform install behavior still need verification against the published product.

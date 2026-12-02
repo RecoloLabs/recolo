@@ -53,16 +53,23 @@ recolo agents file <name> memory/2026-03-04.md
 recolo agents file <name> knowledge/runbook.md
 ```
 
-Before answering about prior work, search focused phrases:
+Before answering about prior work, search focused phrases. Each scope is its
+own command, so a query never has to be retried against a different surface:
 
 ```sh
-recolo search "staging deploy" --limit 20
+recolo memory search "staging deploy" --limit 20
+recolo files search runbook --mode literal
+recolo sessions search "staging deploy" --days 30
 ```
 
-Search spans every agent's virtual files in the selected workspace, including
-memory and knowledge. Check the hit's agent before attributing a fact; cite
-`agent/path#line_no`. Fetch the source file when the matching line needs context.
-Search does not cover project/workspace files or captured transcripts.
+`memory search` covers agent and project memory entries, `files search` covers
+workspace, project and knowledge files, and `sessions search` covers captured
+conversation messages. Check the hit's agent before attributing a fact; cite
+`agent  path:line` (sessions cite `sessions/<id>#m<seq>`). Fetch the source file
+when the matching line needs context.
+
+`--mode words` (the default) requires every word and ranks by relevance; use
+`--mode literal` for paths, flags and partial words.
 
 Follow `Next:` or use `--offset` for relevant later pages. A partial page is not
 an exhaustive result; use `--all` only when completeness is needed. If no
@@ -109,6 +116,13 @@ unless you need the other. `recolo memory list --agent NAME` returns IDs;
 `--log` selects daily entries. Use `--format markdown` or `--json` when useful.
 For todos, backdated entries, metadata, source/review dates, and file operations,
 read [memory and file operations](references/memory-and-files.md).
+
+`recolo remember`/`agents remember` writes memory directly. The review Inbox is
+the other door: `recolo inbox` lists what extraction and other agents proposed,
+with the confidence and importance that decided whether it waited for a person,
+and `recolo inbox approve <id> --target workspace|agent:<name>|project:<slug>`
+or `recolo inbox reject <id> --reason "..."` settles one. Read it before
+re-saving a fact by hand: an item already in the list is the same write.
 
 ## Trust and capture
 

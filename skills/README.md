@@ -25,7 +25,7 @@ skills/recolo/
     └── setup.md
 ```
 
-`SKILL.md` is the entry point. The references are read only when the harness needs install, capture, or file-operation detail — keep them there rather than inlining them into `SKILL.md`.
+`SKILL.md` is the entry point. The references are read only when the harness needs install, capture, or file-operation detail: keep them there rather than inlining them into `SKILL.md`.
 
 ## Supported harnesses
 

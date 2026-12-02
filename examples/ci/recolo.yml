@@ -18,7 +18,7 @@ jobs:
 
       - name: Install the Recolo CLI
         run: |
-          curl -fsSL https://raw.githubusercontent.com/recolohq/recolo/main/install.sh | bash
+          curl -fsSL https://recolo.sh/install.sh | bash
           echo "$RECOLO_INSTALL_DIR" >> "$GITHUB_PATH"
 
       - name: Check access
@@ -27,7 +27,7 @@ jobs:
       - name: Export the agent's context
         run: |
           recolo agents load recall-worker --days 7 --json > agent-context.json
-          recolo search "request handler" --limit 20 --json > search.json
+          recolo memory search "request handler" --limit 20 --json > search.json
 
       - uses: actions/upload-artifact@v4
         with:

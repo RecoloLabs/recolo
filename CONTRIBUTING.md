@@ -6,7 +6,7 @@ This repository contains the CLI's documentation, installers, release notes, exa
 
 ## Report a bug
 
-Search [existing issues](https://github.com/recolohq/recolo/issues) first, then use the [bug report form](https://github.com/recolohq/recolo/issues/new/choose). Include:
+Search [existing issues](https://github.com/RecoloLabs/recolo/issues) first, then use the [bug report form](https://github.com/RecoloLabs/recolo/issues/new/choose). Include:
 
 - Your `recolo --version` output and operating system/architecture.
 - The command and the smallest steps that reproduce the problem.

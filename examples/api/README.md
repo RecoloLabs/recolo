@@ -10,4 +10,4 @@ printf '\n'
 ./quickstart.sh
 ```
 
-First [sign up and create a key](../../docs/getting-started.md#create-an-account-and-api-key). Keys are scoped: `read` for GETs, `capture` for session writes, `write` for everything. Send the key in `X-API-KEY`, never in a URL. Full reference: [recolo.sh/docs](https://recolo.sh/docs).
+First [sign up and create an API key](https://docs.recolo.sh/settings/api-keys). Keys are scoped: `read` for GETs, `capture` for session writes, `write` for everything. Send the key in `X-API-KEY`, never in a URL. Full reference: [docs.recolo.sh](https://docs.recolo.sh).

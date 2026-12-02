@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHANGELOG = os.path.join(ROOT, "CHANGELOG.md")
 SITE = "https://recolo.sh"
-REPO = "recolohq/recolo"
+REPO = "RecoloLabs/recolo"
 EXPECTED_ASSETS = {
     f"recolo_{system}_{arch}.tar.gz"
     for system in ("linux", "darwin") for arch in ("amd64", "arm64")
@@ -167,16 +167,16 @@ def activate_install(version: str, dist: str, readme: Path) -> None:
     install = f'''**macOS and Linux**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/{REPO}/main/install.sh | bash
+curl -fsSL {SITE}/install.sh | bash
 ```
 
 **Windows PowerShell**
 
 ```powershell
-irm https://raw.githubusercontent.com/{REPO}/main/install.ps1 | iex
+irm {SITE}/install.ps1 | iex
 ```
 
-The installer selects your platform and checks the archive against `checksums.txt` when available. [Manual downloads](https://github.com/{REPO}/releases/latest) · [Other installation options](./docs/installation.md).'''
+The installer selects your platform and checks the archive against `checksums.txt` when available. [Manual downloads](https://github.com/{REPO}/releases/latest) · [Other installation options](./docs/installation.md)'''
     before, remainder = text.split(start)
     _, after = remainder.split(end)
     readme.write_text(before + start + "\n" + install + "\n" + end + after, encoding="utf-8")

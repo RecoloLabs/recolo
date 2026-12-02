@@ -4,14 +4,14 @@
 
 Initial release.
 
-- Agent management: create, update, inspect, load, export, remove, and restore from backups.
-- Virtual agent files in the native-agent schema 1 layout, including `agent.yml`, `soul.md`, `agents.md`, `user.md`, `memory.md`, daily logs, and `knowledge/`.
-- Memory records and rendered memory files: list, add, update, history, revert, delete, todos, and daily-log entries.
-- Projects, files with versions, and knowledge documents.
-- Workspace search across agent files and knowledge.
-- Session capture for Claude Code, Codex, Pi, OpenCode, Cursor, Copilot, and Antigravity.
-- Conversation browsing, filtering, export, and import.
-- Device and telemetry views.
-- `recolo ui`, the interactive terminal workspace.
+- Sign in with `recolo login`: approve the machine in your browser and the CLI keeps a seven-day session key. `recolo config init` and named contexts cover console API keys and several workspaces.
+- `recolo setup` finds the coding tools on your machine, shows a plan, and installs the Recolo skill and session capture for the ones you approve. `recolo check` and `recolo doctor` verify the result.
+- Session capture for Claude Code, Codex, Cursor, OpenCode, Pi, GitHub Copilot, and Antigravity, with launchers such as `recolo claude`, a local queue that retries delivery, and `recolo resume` to reopen a captured session in its tool.
+- `recolo inbox` to review what sessions taught: approve or reject pending learnings.
+- Agents: create, update, inspect, load, export, edit individual files, remove, and restore from backups. Agent files follow the native-agent schema 1 layout (`agent.yml`, `soul.md`, `agents.md`, `user.md`, `memory.md`, daily logs, and `knowledge/`).
+- Memory records with version history, revert, todos, and daily-log entries.
+- Search memory (`recolo memory search`), files (`recolo files search`), and captured sessions (`recolo conversations search`).
+- Projects, versioned files, and knowledge documents.
+- `recolo mcp install` adds the Recolo MCP server to Claude Code, Codex, OpenCode, and Antigravity.
 - Bundled skills installed with `recolo skills install`.
-- `recolo doctor` diagnostics, `--json` output, and shell completion.
+- Device and telemetry views, `--json` output, and shell completion.

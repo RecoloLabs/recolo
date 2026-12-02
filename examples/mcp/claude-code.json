@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "recolo": {
+      "type": "http",
+      "url": "https://api.recolo.sh/mcp"
+    }
+  }
+}
