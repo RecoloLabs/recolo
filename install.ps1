@@ -62,6 +62,8 @@ try {
 
     New-Item -ItemType Directory -Force -Path $Dir | Out-Null
     $target = Join-Path $Dir "recolo.exe"
+    $launcher = Join-Path $tmp "recolo-schedule.exe"
+    if (Test-Path $launcher) { Copy-Item $launcher (Join-Path $Dir "recolo-schedule.exe") -Force }
     Copy-Item $exe $target -Force
 
     $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
