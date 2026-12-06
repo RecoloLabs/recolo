@@ -65,6 +65,4 @@ whose provenance needs recording. Change `agent.yml` metadata with `agents updat
 ```sh
 recolo agents create soc-analyst --purpose "Triage alerts"
 recolo agents update soc-analyst --purpose "Triage and escalate"
-recolo backups
-recolo backups restore <id>
 ```

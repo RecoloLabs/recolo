@@ -2,7 +2,7 @@
 name: recolo
 description: Persistent memory and agent context through the Recolo CLI. Use when loading an Recolo agent or when an Recolo-backed session needs to recall prior work or save decisions, preferences, todos, and reference material.
 metadata:
-  version: "1.0.2"
+  version: "1.0.6"
 ---
 
 # recolo
@@ -14,22 +14,14 @@ capture setup, read [setup](references/setup.md) when needed.
 
 ## Select the destination
 
-Use the workspace/context and agent named by the user or session configuration.
-Repository `.recolo.yaml` can select context, project, and agent names; it must
-not contain credentials. Run `recolo status` to verify an unfamiliar destination
-before writing. If the agent is ambiguous, list `recolo agents` and resolve it
-with the user rather than choosing the first one.
+Use the workspace and agent named by the user or session configuration.
+Keep credentials in user configuration. Run `recolo status` to verify an
+unfamiliar destination before writing. If the agent is ambiguous, list
+`recolo agents` and resolve it with the user.
 
-Use `--context NAME` for a command-specific context. Prefer an explicit
-`--agent NAME` or `--project SLUG` on scoped writes. They are mutually exclusive
-and override repository scope defaults:
-
-| Command family | Without an explicit scope |
-|---|---|
-| `files`, `knowledge` | Repository project, else repository agent, else workspace |
-| `memory` | Repository agent, else repository project; one is required |
-
-To select workspace files despite repository defaults, pass `--project ''`.
+Use `--agent NAME` or `--project SLUG` to select a scope. Files and knowledge
+default to the workspace. For workspace memory reads, use `--workspace` where
+available.
 Commands such as `agents remember NAME` take their agent as a positional argument.
 Keys have `read`, `capture`, or `write` scope; memory writes need `write`.
 
