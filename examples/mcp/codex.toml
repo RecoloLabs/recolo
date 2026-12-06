@@ -1,4 +1,3 @@
 # ~/.codex/config.toml
 [mcp_servers.recolo]
 url = "https://api.recolo.sh/mcp"
-env_http_headers = { "X-API-KEY" = "RECOLO_API_KEY" }
