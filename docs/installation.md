@@ -84,7 +84,7 @@ recolo status
 recolo doctor
 ```
 
-`recolo login` opens the console so you can sign in or create a free account and approve this machine. For CI and scripts, use a console API key with `recolo config init` or `RECOLO_API_KEY` instead. Follow [Get started](./getting-started.md) for the rest of the setup.
+`recolo login` opens the console so you can sign in or create a free account and approve this machine. For CI and scripts, use a console API key with `recolo api-login` or `RECOLO_API_KEY` instead. Follow [Get started](./getting-started.md) for the rest of the setup.
 
 ## Remove the CLI
 

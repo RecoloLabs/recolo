@@ -4,7 +4,7 @@ Recolo stores agent identity, memory, knowledge, and enabled session captures in
 
 ## API keys
 
-`recolo login` approves the machine in your browser and stores a session key that expires after seven days. `recolo config init` accepts a console API key through a hidden prompt. On systems that support Unix permissions, it creates the configuration directory with mode 0700 and writes the configuration with mode 0600. `RECOLO_API_KEY` and `--key-stdin` support automation without putting the key in a command argument.
+`recolo login` approves the machine in your browser and stores a session key that expires after seven days. `recolo api-login` accepts a console API key through a hidden prompt. On systems that support Unix permissions, it creates the configuration directory with mode 0700 and writes the configuration with mode 0600. `RECOLO_API_KEY` and `--key-stdin` support automation without putting the key in a command argument.
 
 Keys have read, capture, or write scope. Use a key appropriate to the task. Revoke a compromised key in the console.
 
@@ -30,9 +30,7 @@ When you choose **Extract learnings** on a captured session in the console, Reco
 
 ## Command telemetry
 
-The CLI registers its device and reports each command line, its duration, and its exit code. API keys are redacted before sending: the value after `--key` and any argument that looks like a Recolo key are replaced with `[redacted]`. Other text you type on the command line, such as memory text or a search query, is included. Disable command telemetry on a machine by setting `RECOLO_DISABLE_TELEMETRY=1`.
-
-Disabling telemetry does not disable session capture. Configure the two separately.
+The CLI reports the command name, selected flag names, duration, outcome, and CLI version and platform to Recolo. The device ID is used before and after sign-in. Registration also reports the email addresses configured in the machine's Git files. The execution payload omits command arguments and flag values. Older versions can send command arguments with API keys redacted. Command telemetry is separate from session capture.
 
 ## Public reports
 

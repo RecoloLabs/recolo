@@ -84,7 +84,7 @@ Illustration of the workflow with example records. [Static version](./assets/mem
 | Cursor | Collects Cursor's local sessions, set up by `recolo setup` | [Cursor](https://docs.recolo.sh/guides/cursor) |
 | OpenCode | Plugin, set up by `recolo setup` | [OpenCode](https://docs.recolo.sh/guides/opencode) |
 | Pi | Extension, installed by `recolo setup` | [Pi](https://docs.recolo.sh/guides/pi) |
-| GitHub Copilot CLI | Reads Copilot's session records via `recolo copilot` | [Copilot](https://docs.recolo.sh/guides/copilot) |
+| GitHub Copilot CLI | Set up capture and the Recolo skill with `recolo setup --target copilot` | [Copilot](https://docs.recolo.sh/guides/copilot) |
 | Antigravity | Collects Antigravity's local sessions, set up by `recolo setup` | [Antigravity](https://docs.recolo.sh/guides/antigravity) |
 
 ## Use it from anywhere
@@ -114,7 +114,7 @@ Recolo is free to start: the Free plan includes 2 agents, 1 workspace, and 5 MB 
 
 - Memory, knowledge, and captured sessions are stored in your Recolo workspace. You can turn capture off per tool, for example `recolo claude capture disable`. Each tool's guide shows how.
 - When you extract learnings, the session's prompts and replies are sent to a third-party model with secrets redacted first.
-- The CLI reports each command line, its duration, and exit code, with API keys redacted. Set `RECOLO_DISABLE_TELEMETRY=1` to turn that off.
+- The CLI reports command names, timing, and outcomes, and device registration includes configured Git email addresses. [Command telemetry](./docs/data-controls.md#command-telemetry)
 
 [Data and capture controls](./docs/data-controls.md) · [Privacy](https://recolo.sh/privacy/) · [Security](https://recolo.sh/security/)
 
