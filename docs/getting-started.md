@@ -5,10 +5,10 @@ This takes about five minutes: install the CLI, sign in, connect your coding too
 ## 1. Install
 
 ```bash
-curl -fsSL https://recolo.sh/install.sh | bash
+npm i -g @recolo/recolo
 ```
 
-Windows: `irm https://recolo.sh/install.ps1 | iex`. Other options are in the [installation guide](./installation.md).
+This works on macOS, Linux, or Windows with npm. See the [installation guide](./installation.md) for install scripts and manual downloads.
 
 ## 2. Sign in
 

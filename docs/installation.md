@@ -1,8 +1,18 @@
 # Installation
 
-Recolo ships standalone binaries for macOS, Linux, and Windows, on Intel/AMD64 and ARM64. The CLI has no runtime dependencies. Your coding tool is installed separately.
+Recolo supports macOS, Linux, and Windows on Intel/AMD64 and ARM64. Install your coding tool separately.
 
-## Install
+## Install with npm
+
+With Node.js and npm installed, install the CLI globally so it is available to your terminal and coding tools.
+
+```bash
+npm i -g @recolo/recolo
+```
+
+For a project-local install, run `npm i @recolo/recolo` and use `npm exec -- recolo` from the same project.
+
+## Install without npm
 
 macOS and Linux:
 
@@ -78,6 +88,8 @@ recolo doctor
 
 ## Remove the CLI
 
-If you enabled capture, disable it for each tool while the executable is still installed, for example `recolo claude capture disable`. Then remove the installed binary and, on Windows, its directory from your user PATH if you added it for Recolo.
+If you enabled capture, disable it for each tool while the executable is still installed. For example, run `recolo claude capture disable`.
+
+For npm, run `npm uninstall -g @recolo/recolo` or run `npm uninstall @recolo/recolo` from the project where you installed it. For a standalone install, remove the binary and remove its directory from your user PATH on Windows if you added it for Recolo.
 
 Removing the binary does not delete cloud agents or workspace data. It also leaves local configuration and installed skills in place. Inspect those separately before removing them.

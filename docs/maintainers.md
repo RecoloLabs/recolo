@@ -25,7 +25,7 @@ Keep Issues enabled and provide the labels used by the forms: `bug`, `capture`, 
 - Run the README workflow on fresh macOS, Linux, and Windows installations. Verify the selected workspace, save/load/search, and the coding-tool handoff.
 - Check installer PATH guidance and recovery from an invalid key. Verify capture status and disable with a test session.
 
-The README shows the `recolo.sh/install.sh` and `recolo.sh/install.ps1` commands. Those URLs must resolve to this repository's installers, and a verified stable release must exist, before the repository is linked publicly. A prerelease does not count.
+The README leads with `npm i -g @recolo/recolo`. Verify that npm's latest release runs `recolo --version` and the README workflow on each supported platform before publishing the npm instructions. The alternate `recolo.sh/install.sh` and `recolo.sh/install.ps1` URLs must resolve to this repository's installers and a verified stable binary release.
 
 ## Review and share
 

@@ -16,6 +16,14 @@
 
 ## Install
 
+With Node.js and npm installed, run this on macOS, Linux, or Windows.
+
+```bash
+npm i -g @recolo/recolo
+```
+
+### Install without npm
+
 <!-- recolo:install:start -->
 **macOS and Linux**
 
