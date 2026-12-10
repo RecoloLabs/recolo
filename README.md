@@ -37,7 +37,7 @@ curl -fsSL https://recolo.sh/install.sh | bash
 irm https://recolo.sh/install.ps1 | iex
 ```
 
-The installer selects your platform and checks the archive against `checksums.txt`. [Manual downloads](https://github.com/RecoloLabs/recolo/releases/latest) · [Other installation options](./docs/installation.md)
+The installer selects your platform and checks the archive against `checksums.txt` when available. [Manual downloads](https://github.com/RecoloLabs/recolo/releases/latest) · [Other installation options](./docs/installation.md)
 <!-- recolo:install:end -->
 
 ## Start in two minutes
