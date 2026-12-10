@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4
+
+Initial public release.
+
+- Recolo gives coding agents persistent memory. Sessions from Claude Code, Codex, Cursor, OpenCode, Pi, GitHub Copilot and Antigravity are captured and turned into memory your next session starts with.
+- `recolo login` connects a machine, `recolo setup` installs the Recolo skill and session capture for the tools it finds, and `recolo doctor` verifies the result.
+- Agents, memory records, todos, search and the inbox are available in the console and from the CLI.
+
 ## 0.1.0
 
 Initial release.
