@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.5
+
+- `recolo` on its own opens a welcome dashboard: what the CLI does and what this machine is set up for.
+- First run on a new machine is one path: sign in, detect the coding tools, then install the Recolo skill and session capture for the ones you approve. `recolo setup` reviews and repairs that later.
+- `recolo check` reports what is wrong with capture and applies the fixes you approve.
+- `recolo inbox` reviews what extraction proposed: approve to write it into memory, reject with a reason so Recolo proposes fewer like it next time.
+- `recolo memory archive <id>` and `recolo memory unarchive <id>` take entries out of `memory.md`, the day files and search without deleting them. `recolo memory list --archived true` shows them.
+- `recolo agents load` opens with a briefing of recent sessions, and `recolo agents export` exports agents in parallel.
+- `recolo upgrade` replaces the binary in place.
+- Memory, knowledge and files use plain command names.
+- Session delivery no longer discards the queue when the API answers an empty 500, and the delivery cursor stays consistent with the staging directory after a partial flush.
+- Release builds use Go 1.27 and garble 0.18.
+
 ## 0.1.4
 
 Initial public release.
