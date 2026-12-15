@@ -351,7 +351,7 @@ recolo agents remember billing-service \
 
 **Over MCP:** Connect an MCP client to `https://api.recolo.sh/mcp` to use Recolo memory. `recolo mcp install` can configure Claude Code, Codex, OpenCode, Antigravity, and Command Code. [MCP setup](https://docs.recolo.sh/mcp) · [Config examples](./examples/mcp/README.md)
 
-**Over HTTP:** Build Recolo into your own agent with the REST API. [API reference](https://docs.recolo.sh/api-reference/overview) · [Shell quickstart](./examples/api/README.md)
+**Over REST API:** Build Recolo into your own agent with the REST API. [API reference](https://docs.recolo.sh/api-reference/overview) · [Shell quickstart](./examples/api/README.md)
 
 **In scripts and CI**, save release notes to project knowledge when a GitHub release ships. Your assistant can pull up those notes the next time it works on the project. Use `--json` for structured output and set `RECOLO_API_KEY` through your CI secret store. [Working in CI pipelines](https://docs.recolo.sh/guides/ci-pipelines) · [Sample GitHub Actions workflow](./examples/ci/recolo.yml)
 
