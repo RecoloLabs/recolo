@@ -1,0 +1,42 @@
+# Export recent context for the sample agent. Copy to .github/workflows/.
+name: Agent context
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * 1"
+
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    env:
+      RECOLO_API_KEY: ${{ secrets.RECOLO_API_KEY }}
+    steps:
+      - name: Install a verified Recolo release
+        shell: bash
+        run: |
+          tag=v0.1.4
+          archive=recolo_linux_amd64.tar.gz
+          mkdir -p "$RUNNER_TEMP/recolo"
+          cd "$RUNNER_TEMP/recolo"
+          base="https://github.com/RecoloLabs/recolo/releases/download/$tag"
+          curl -fsSLO "$base/$archive"
+          curl -fsSLO "$base/checksums.txt"
+          sha256sum --check --ignore-missing checksums.txt
+          tar -xzf "$archive" recolo
+          ./recolo --version
+          echo "$PWD" >> "$GITHUB_PATH"
+
+      - name: Export the agent's context
+        run: |
+          recolo status
+          recolo agents load billing-service --days 7 --json > agent-context.json
+          recolo memory search "billing-service packages" --json > search.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-context
+          path: |
+            agent-context.json
+            search.json
+          retention-days: 7

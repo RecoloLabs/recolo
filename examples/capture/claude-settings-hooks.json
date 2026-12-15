@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "'/usr/local/bin/recolo' claude hook SessionStart", "timeout": 60, "async": true }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "'/usr/local/bin/recolo' claude hook UserPromptSubmit", "timeout": 60, "async": true }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "'/usr/local/bin/recolo' claude hook Stop", "timeout": 60, "async": true }] }
+    ],
+    "SubagentStop": [
+      { "hooks": [{ "type": "command", "command": "'/usr/local/bin/recolo' claude hook SubagentStop", "timeout": 60, "async": true }] }
+    ],
+    "PreCompact": [
+      { "hooks": [{ "type": "command", "command": "'/usr/local/bin/recolo' claude hook PreCompact", "timeout": 60, "async": true }] }
+    ]
+  }
+}

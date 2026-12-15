@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://docs.recolo.sh
+    about: Command reference, configuration, capture setup, and API guides
+  - name: Discussions
+    url: https://github.com/RecoloLabs/recolo/discussions
+    about: Ask a setup question or share a Recolo workflow
+  - name: Security report
+    url: https://recolo.sh/security/
+    about: Find the private security contact

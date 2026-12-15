@@ -1,0 +1,81 @@
+name: Bug report
+description: Something in the CLI is broken or behaves unexpectedly
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Search [existing issues](https://github.com/RecoloLabs/recolo/issues?q=is%3Aissue) first.
+
+        For a security problem, use the [private reporting instructions](https://recolo.sh/security/).
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight
+      options:
+        - label: I searched existing issues and this is not a duplicate
+          required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: The command, what it printed, and what it did instead of what you expected.
+      placeholder: |
+        `recolo agents load reviewer` printed an empty knowledge index, though the console shows two documents.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `recolo login`.
+        2. Create a sample agent with `recolo agents create billing-service --purpose "Maintain billing"`.
+        3. Run `recolo agents load billing-service`.
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Diagnostics
+      description: Paste reviewed output from `recolo check --details`. If the CLI could not start, paste the installer output or startup error. Remove credentials, transcripts, and private names or paths.
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Paste `recolo --version` or enter the installer or release version you tried.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Platform
+      options:
+        - Linux (amd64)
+        - Linux (arm64)
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Windows (amd64)
+        - Windows (arm64)
+        - Other
+    validations:
+      required: true

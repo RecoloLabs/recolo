@@ -1,0 +1,81 @@
+name: Release
+
+# Runs after the build publishes a release here. Verifies the assets
+# the installers depend on, then updates installation availability and the feed.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to verify and feed (for example v0.1.0)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Resolve version
+        id: v
+        run: |
+          version="${TAG#v}"
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'; then
+            echo "release: tag '$TAG' is not vX.Y.Z" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for assets
+        run: |
+          for attempt in $(seq 1 20); do
+            if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+              --jq '.assets[].name' | grep -qx checksums.txt; then
+              exit 0
+            fi
+            echo "checksums.txt not published yet (attempt $attempt); waiting"
+            sleep 30
+          done
+          echo "release $TAG never received checksums.txt" >&2
+          exit 1
+
+      - name: Download assets
+        run: |
+          mkdir -p dist
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist --clobber
+
+      - name: Verify the asset contract
+        run: python3 scripts/release.py verify --dir dist
+
+      - name: Refresh install instructions for a verified stable release
+        if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+        run: python3 scripts/release.py readme --version "${{ steps.v.outputs.version }}" --dir dist
+
+      - name: Refresh the feed
+        run: python3 scripts/release.py feed
+
+      - name: Commit release documentation
+        run: |
+          if git diff --quiet -- feed.xml README.md; then
+            echo "release documentation is current"
+            exit 0
+          fi
+          git config user.name "recolo-release[bot]"
+          git config user.email "release@recolo.sh"
+          git add feed.xml README.md
+          git commit -m "release: documentation for v${{ steps.v.outputs.version }}"
+          git push

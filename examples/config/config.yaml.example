@@ -1,0 +1,7 @@
+# Written by `recolo config init`. Keep this file private.
+#
+# An explicit --key or RECOLO_API_KEY takes precedence over this file.
+api_key: rec_replace_me      # create one in the Recolo console
+
+# Added on first use; identifies this machine in `recolo devices`.
+# device_id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
