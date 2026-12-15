@@ -109,10 +109,10 @@ curl -fsSL https://recolo.sh/install.sh | bash
 **Windows PowerShell**
 
 ```powershell
-powershell -c "irm https://recolo.sh/install.ps1 | iex"
+irm https://recolo.sh/install.ps1 | iex
 ```
 
-The installers check the archive when the release checksum is available. [Manual downloads](https://github.com/RecoloLabs/recolo/releases/latest) · [Other installation options](./docs/installation.md)
+See the [installation guide](./docs/installation.md) for version selection, PATH setup, and updates.
 <!-- recolo:install:end -->
 
 ## Start in two minutes
