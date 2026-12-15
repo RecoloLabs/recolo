@@ -6,26 +6,19 @@
   <author><name>Recolo</name></author>
   <link rel="alternate" type="text/html" href="https://github.com/RecoloLabs/recolo/blob/main/CHANGELOG.md"/>
   <link rel="self" type="application/atom+xml" href="https://recolo.sh/feed.xml"/>
-  <updated>2026-12-15T13:17:57Z</updated>
+  <updated>2026-12-15T20:56:11Z</updated>
+  <entry>
+    <id>https://github.com/RecoloLabs/recolo/releases/tag/v0.1.7</id>
+    <title>Recolo CLI v0.1.7</title>
+    <link rel="alternate" type="text/html" href="https://github.com/RecoloLabs/recolo/blob/main/CHANGELOG.md#017"/>
+    <updated>2026-12-15T12:43:25-07:00</updated>
+    <content type="html">&lt;p&gt;The npm launcher no longer aborts a release download while the connection is still being established on slow networks (Node.js 22.24+ applies a 5-second socket timeout to connecting sockets). Republish of 0.1.6 was not possible after its npm version was unpublished.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <id>https://github.com/RecoloLabs/recolo/releases/tag/v0.1.6</id>
     <title>Recolo CLI v0.1.6</title>
     <link rel="alternate" type="text/html" href="https://github.com/RecoloLabs/recolo/blob/main/CHANGELOG.md#016"/>
     <updated>2026-12-15T04:47:42-07:00</updated>
-    <content type="html">&lt;p&gt;Initial release.&lt;/p&gt;&lt;p&gt;Site: https://recolo.sh&lt;/p&gt;&lt;p&gt;GitHub: https://github.com/RecoloLabs/recolo&lt;/p&gt;&lt;p&gt;X: https://x.com/recoloAI&lt;/p&gt;&lt;p&gt;LinkedIn: https://www.linkedin.com/company/recololabs/&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>https://github.com/RecoloLabs/recolo/releases/tag/v0.1.4</id>
-    <title>Recolo CLI v0.1.4</title>
-    <link rel="alternate" type="text/html" href="https://github.com/RecoloLabs/recolo/blob/main/CHANGELOG.md#014"/>
-    <updated>2026-12-15T13:17:57Z</updated>
-    <content type="html">&lt;p&gt;Initial public release.&lt;/p&gt;&lt;p&gt;Recolo gives coding agents persistent memory. Sessions from Claude Code, Codex, Cursor, OpenCode, Pi, GitHub Copilot and Antigravity are captured and turned into memory your next session starts with.&lt;/p&gt;&lt;p&gt;`recolo login` connects a machine, `recolo setup` installs the Recolo skill and session capture for the tools it finds, and `recolo doctor` verifies the result.&lt;/p&gt;&lt;p&gt;Agents, memory records, todos, search and the inbox are available in the console and from the CLI.&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <id>https://github.com/RecoloLabs/recolo/releases/tag/v0.1.0</id>
-    <title>Recolo CLI v0.1.0</title>
-    <link rel="alternate" type="text/html" href="https://github.com/RecoloLabs/recolo/blob/main/CHANGELOG.md#010"/>
-    <updated>2026-12-15T13:17:57Z</updated>
-    <content type="html">&lt;p&gt;Initial release.&lt;/p&gt;&lt;p&gt;Sign in with `recolo login`: approve the machine in your browser and the CLI keeps a seven-day session key. `recolo config init` and named contexts cover console API keys and several workspaces.&lt;/p&gt;&lt;p&gt;`recolo setup` finds the coding tools on your machine, shows a plan, and installs the Recolo skill and session capture for the ones you approve. `recolo check` and `recolo doctor` verify the result.&lt;/p&gt;&lt;p&gt;Session capture for Claude Code, Codex, Cursor, OpenCode, Pi, GitHub Copilot, and Antigravity, with launchers such as `recolo claude`, a local queue that retries delivery, and `recolo resume` to reopen a captured session in its tool.&lt;/p&gt;&lt;p&gt;`recolo inbox` to review what sessions taught: approve or reject pending learnings.&lt;/p&gt;&lt;p&gt;Agents: create, update, inspect, load, export, edit individual files, remove, and restore from backups. Agent files follow the native-agent schema 1 layout (`agent.yml`, `soul.md`, `agents.md`, `user.md`, `memory.md`, daily logs, and `knowledge/`).&lt;/p&gt;&lt;p&gt;Memory records with version history, revert, todos, and daily-log entries.&lt;/p&gt;&lt;p&gt;Search memory (`recolo memory search`), files (`recolo files search`), and captured sessions (`recolo conversations search`).&lt;/p&gt;&lt;p&gt;Projects, versioned files, and knowledge documents.&lt;/p&gt;&lt;p&gt;`recolo mcp install` adds the Recolo MCP server to Claude Code, Codex, OpenCode, and Antigravity.&lt;/p&gt;&lt;p&gt;Bundled skills installed with `recolo skills install`.&lt;/p&gt;&lt;p&gt;Device and telemetry views, `--json` output, and shell completion.&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;Initial release.&lt;/p&gt;&lt;p&gt;* Site: https://recolo.sh&lt;/p&gt;&lt;p&gt;* GitHub: https://github.com/RecoloLabs/recolo&lt;/p&gt;&lt;p&gt;* X: https://x.com/recoloAI&lt;/p&gt;&lt;p&gt;* LinkedIn: https://www.linkedin.com/company/recololabs/&lt;/p&gt;</content>
   </entry>
 </feed>
