@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("release", ROOT / "scripts/release.py")
 release = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(release)
+STABLE = next(iter(release.sections(release.read_changelog())))
 
 
 class ReleaseGateTests(unittest.TestCase):
@@ -66,25 +67,25 @@ class ReleaseGateTests(unittest.TestCase):
 
     def test_verified_release_enables_installs_idempotently(self):
         readme = self.readme()
-        release.activate_install("v0.1.0", str(self.dist), readme)
+        release.activate_install("v" + STABLE, str(self.dist), readme)
         text = readme.read_text()
         self.assertIn("install.sh | bash", text)
         self.assertIn("install.ps1 | iex", text)
         self.assertTrue(text.startswith("Keep this introduction."))
         self.assertTrue(text.endswith("Keep this guide.\n"))
-        release.activate_install("0.1.0", str(self.dist), readme)
+        release.activate_install(STABLE, str(self.dist), readme)
         self.assertEqual(text, readme.read_text())
 
     def test_corrupt_release_never_changes_readme(self):
         readme = self.readme()
         original = readme.read_bytes()
         (self.dist / "recolo_linux_amd64.tar.gz").write_bytes(b"corrupt")
-        self.fails(lambda: release.activate_install("0.1.0", str(self.dist), readme))
+        self.fails(lambda: release.activate_install(STABLE, str(self.dist), readme))
         self.assertEqual(original, readme.read_bytes())
 
     def test_prerelease_cannot_enable_stable_installs(self):
         readme = self.readme()
-        self.fails(lambda: release.activate_install("0.1.0-rc.1", str(self.dist), readme))
+        self.fails(lambda: release.activate_install(STABLE + "-rc.1", str(self.dist), readme))
 
     def test_missing_changelog_section_cannot_enable_installs(self):
         readme = self.readme()
@@ -94,7 +95,7 @@ class ReleaseGateTests(unittest.TestCase):
         readme = self.readme()
         readme.write_text(readme.read_text() + "<!-- recolo:install:start -->\n")
         original = readme.read_bytes()
-        self.fails(lambda: release.activate_install("0.1.0", str(self.dist), readme))
+        self.fails(lambda: release.activate_install(STABLE, str(self.dist), readme))
         self.assertEqual(original, readme.read_bytes())
 
     def test_feed_links_to_existing_changelog_entries(self):
